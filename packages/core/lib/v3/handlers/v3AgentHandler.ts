@@ -133,6 +133,17 @@ export class V3AgentHandler {
               }
             }
             currentPageUrl = (await this.v3.context.awaitActivePage()).url();
+
+            if (options.onStepEnd) {
+              await options.onStepEnd({
+                stepNumber: actions.length,
+                maxSteps,
+                message: event.text || "",
+                actionsPerformed: event.toolCalls?.length || 0,
+                totalActionsPerformed: actions.length,
+                completed,
+              });
+            }
           }
         },
       });
